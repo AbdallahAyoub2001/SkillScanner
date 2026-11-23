@@ -7,5 +7,5 @@ COPY app ./app
 RUN useradd --create-home scanner && mkdir /app/models && chown scanner:scanner /app/models
 USER scanner
 ENV PATH="/app/.venv/bin:$PATH" MODEL_PATH=/app/models/skill_classifier.joblib
-EXPOSE 8000
+EXPOSE 8001
 CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8001"]

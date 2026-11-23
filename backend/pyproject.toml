@@ -6,12 +6,19 @@ dependencies = [
     "fastapi>=0.115,<1",
     "uvicorn[standard]>=0.30,<1",
     "python-multipart>=0.0.20,<1",
-    "scikit-learn==1.9.0",
+    "scikit-learn==1.6.1",  # must match the version that trained the model
+    "xgboost==2.1.4",  # must match the version that trained the model
+    "numpy>=2,<3",
+    "pandas>=2.2,<3",
     "joblib>=1.4,<2",
     "pyyaml>=6,<7",
 ]
 [dependency-groups]
 dev = ["pytest>=8,<10", "httpx>=0.27,<1"]
+[tool.uv]
+# xgboost lists a ~200 MB CUDA library (nvidia-nccl-cu12) on Linux; the server only uses the CPU
+override-dependencies = ["nvidia-nccl-cu12; sys_platform == 'never'"]
+
 [tool.pytest.ini_options]
 pythonpath = ["."]
 testpaths = ["tests"]

@@ -1,6 +1,6 @@
 # Skill Scanner
 
-React frontend + FastAPI backend for classifying an agent skill as **Normal**, **Suspicious**, or **Malicious**. The interface supports file/folder selection, folder drops, server validation, cancellation, classification, available probabilities, actual linear-model contributions, and JSON report downloads.
+React frontend + FastAPI backend for classifying an agent skill as **Normal**, **Suspicious**, or **Malicious**. The interface supports file/folder selection, folder drops, server validation, cancellation, classification, available probabilities, the security flags behind each result, and JSON report downloads.
 
 ## Run locally
 
@@ -11,7 +11,7 @@ Terminal 1:
 ```sh
 cd backend
 uv sync --locked
-uv run uvicorn app.main:app --reload
+uv run uvicorn app.main:app --reload --port 8001
 ```
 
 Terminal 2:
@@ -22,7 +22,7 @@ npm ci
 npm run dev
 ```
 
-Open http://localhost:5173. Vite proxies `/api` to FastAPI on port 8000. The services use the same origin in development and Docker; no broad CORS configuration is needed.
+Open http://localhost:5173. Vite proxies `/api` to FastAPI on port 8001. The services use the same origin in development and Docker; no broad CORS configuration is needed.
 
 The API and upload validation work without a model. Predictions return a clear 503 until a compatible artifact is mounted. No demo predictions are substituted.
 
@@ -30,7 +30,7 @@ The API and upload validation work without a model. Predictions return a clear 5
 
 1. Run the export cell in `skill_vulnerability_classifier.ipynb`.
 2. Copy its `models/skill_classifier.joblib` to `backend/models/skill_classifier.joblib`.
-3. Match the backend's scikit-learn/NumPy/SciPy/joblib versions to your training environment (see [integration guide](docs/model-integration.md)).
+3. The backend pins scikit-learn 1.6.1 and XGBoost 2.1.4, the versions that trained the model; if you retrain with other versions, update them (see [integration guide](docs/model-integration.md)).
 4. Restart FastAPI. `/api/ready` returns 200 once the artifact loads.
 
 Only use a trusted model: joblib deserialization can execute Python. Model installation is an administrator filesystem action, not a public upload endpoint. User-uploaded scripts are never executed.
@@ -43,7 +43,7 @@ Try selecting `examples/hello-skill` with **Choose folder**. Choose files also w
 docker compose up --build
 ```
 
-Open http://localhost:8080. Nginx serves React and proxies the API. Model files mount read-only; the backend runs as a non-root user. Liveness is separate from model readiness so the UI can explain a missing model. The model is excluded from both Git and Docker images.
+Open http://localhost:8080. Nginx serves React and proxies the API. Model files mount read-only; the backend runs as a non-root user. Liveness is separate from model readiness so the UI can explain a missing model. The model is mounted at runtime, not copied into the Docker image.
 
 ## Project map
 
@@ -85,7 +85,7 @@ Backend tests train tiny models in temporary directories solely to verify serial
 ```sh
 curl -F 'files=@examples/hello-skill/SKILL.md;filename=SKILL.md' \
      -F 'files=@examples/hello-skill/scripts/hello.py;filename=scripts/hello.py' \
-     http://localhost:8000/api/analyze
+     http://localhost:8001/api/analyze
 ```
 
 OpenAPI is available at `/docs` on the backend. Multipart fields are parsed manually to enforce file/field limits, so use the curl example for uploads.

@@ -42,7 +42,7 @@ def test_valid_skill_and_scripts(client):
         [("files", ("SKILL.md", b"---\nname: 1\ndescription: hi\n---\n"))],
         [("files", ("../SKILL.md", SKILL))],
         [("files", ("SKILL.md", SKILL)), ("files", ("a/SKILL.md", SKILL))],
-        [("files", ("SKILL.md", SKILL)), ("files", ("model.joblib", b"bad"))],
+        [("files", ("SKILL.md", SKILL)), ("files", ("skill_classifier.joblib", b"bad"))],
         [("files", ("SKILL.md", SKILL)), ("files", ("x.py", b"\x00binary"))],
         [("files", ("SKILL.md", SKILL)), ("files", ("x.py", b"\xff"))],
         [
@@ -88,7 +88,7 @@ def test_real_joblib_roundtrip(client, tmp_path):
         * 3,
         ["normal", "suspicious", "malicious"] * 3,
     )
-    path = tmp_path / "model.joblib"
+    path = tmp_path / "skill_classifier.joblib"
     joblib.dump(
         {
             "pipeline": pipeline,
@@ -154,7 +154,7 @@ def test_notebook_classifiers(client, tmp_path, kind):
         ["hello print greeting", "review permissions", "steal secrets"] * 3,
         ["normal", "suspicious", "malicious"] * 3,
     )
-    path = tmp_path / "model.joblib"
+    path = tmp_path / "skill_classifier.joblib"
     joblib.dump(
         {"pipeline": pipeline, "text_input": "full_clean", "model_name": kind}, path
     )

@@ -17,7 +17,7 @@ The repository's Actions settings must allow package writes. No personal access 
 
 ## Deployment target
 
-Hosting has not been selected, so no provider-specific credentials or deployment commands are assumed. On a Docker-capable server, use `compose.yaml` or replace each `build` with its released `image` reference. Mount your trusted model at `/app/models/model.joblib`. Set a TLS reverse proxy/load balancer in front of port 8080, and restrict direct backend access. Choose authentication and request throttling appropriate to the audience before public exposure. If deploying private GHCR images, configure read access on the host.
+Hosting has not been selected, so no provider-specific credentials or deployment commands are assumed. On a Docker-capable server, use `compose.yaml` or replace each `build` with its released `image` reference. Mount your trusted model at `/app/models/skill_classifier.joblib`. Set a TLS reverse proxy/load balancer in front of port 8080, and restrict direct backend access. Choose authentication and request throttling appropriate to the audience before public exposure. If deploying private GHCR images, configure read access on the host.
 
 Keep the service DNS name `backend` for the frontend Nginx proxy, or update `frontend/nginx.conf`. Use `/api/health` for process health, `/api/ready` for traffic readiness once the real model is installed. Run a known validation skill against `/api/analyze` after each deployment, then retain the prior image SHA/model pair for rollback.
 

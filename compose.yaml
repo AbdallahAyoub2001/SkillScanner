@@ -6,7 +6,7 @@ services:
     volumes:
       - ./backend/models:/app/models:ro
     expose:
-      - "8000"
+      - "8001"
     restart: unless-stopped
     healthcheck:
       test:
@@ -14,7 +14,7 @@ services:
           CMD,
           python,
           -c,
-          "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health')",
+          "import urllib.request; urllib.request.urlopen('http://localhost:8001/api/health')",
         ]
       interval: 30s
       timeout: 5s

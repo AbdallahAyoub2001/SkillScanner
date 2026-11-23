@@ -36,7 +36,7 @@ class BodyLimit:
 
 @asynccontextmanager
 async def lifespan(app):
-    app.state.model = ModelService(os.getenv("MODEL_PATH", "models/model.joblib"))
+    app.state.model = ModelService(os.getenv("MODEL_PATH", "models/skill_classifier.joblib"))
     yield
 
 
